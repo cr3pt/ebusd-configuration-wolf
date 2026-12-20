@@ -1,0 +1,127 @@
+# type (r;w;u;1-9),class,name,comment,QQ,ZZ,PBSB,ID,field1,part (m;s),type / templates,divider / values,unit,comment,field2,part (m;s),type / templates,divider / values,unit,comment,field3,part (m;s),type / templates,divider / values,unit,comment,field4,part (m;s),type / templates,divider / values,unit,comment,field5,part (m;s),type / templates,divider / values,unit,comment,field6,part (m;s),type / templates,divider / values,unit,comment,field7,part (m;s),type / templates,divider / values,unit,comment,field8,part (m;s),type / templates,divider / values,unit,comment
+
+*w,Feuerung,,,,03,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r;w,betrd_bm2,bm2,Betriebsdaten des Reglers (hier BM2) an den Feuerungsautomaten,,03,0507,,bm2_status,,UCH,0x00=aus;0x01=keine;0x55=Brauchwasser;0xAA=Heizen;0xCC=Emisionskontrolle;0xDD=TÜV;0xEE=Reglerstop;0x66=Brauchwasser_Reglerstop;0xBB=Brauchwasser_Heizen;0x44=Reglerstop_stufig,,Statuswärmeanforderung,aktion,,UCH,0x00=keine;0x01=Kesselpumpeaus;0x02=Kesselpumpean;0x03=Verbraucheraus;0x04=Verbraucheran,,variable Verbraucher,kesselsolltemp,,temp,,,Kesselsolltemperatur,solldruck,,press,,,Kesselsollwertdruck ,stellgrad,,percent1,,,Stellgradanforderung,brauchwassersolltemp,,temp1,,,Brauchwassersolltemperatur,brennstoff,,UCH,0x00=dc;0x01=Gas;0x02=Öl;0x03=dc,,Brennstoffwahl,,,,,,
+
+
+*r,betrd_bm2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+
+#################################
+# 3550220377b427 Raumtemperatur #
+#################################
+
+r,betrd_bm2,raumtemp,Raumtemperatur (35->50),,35,5022,77b427,,,UIN,10,°C,,,,,,,,
+
+#################################
+# 35502203fb7d27 Tagtemperatur #
+#################################
+
+r,betrd_bm2,tagtemp,Tagestemperatur (35->50),,35,5022,fb7d27,,,UIN,10,°C,,,,,,,,
+
+#####################################
+# 3008502203cc0d00 Kesseltemperatur #
+#####################################
+
+r,,temp_burner,Kesseltemperatur (30->08),,08,5022,CC0D00,,,UIN,10,°C,,,,,,,,,,
+
+#######################################
+# 3008502203cc1600 Rücklauftemperatur #
+#######################################
+
+r,,temp_return,Rücklauftemperatur (30->08),,08,5022,CC1600,,,UIN,10,°C,,,,,,,,
+
+
+#####################################
+# 3008502203cc1d27 Abgastemperatur  #
+#####################################
+
+r,,temp_exhaust,Abgastemperatur (30->08),,08,5022,CC1D27,,,UIN,10,°C,,,,,,,,,,
+
+########################################
+# 3008502203cc6f01 Leistung in Prozent #
+########################################
+
+r,,performance_burner,GeraeteLeistung (30->08),,08,5022,CC6F01,,,UCH,,%,,,,,,,,,,
+
+##############################################
+# 3008502203cc5727 Drehzahl Pumpe in Prozent #
+##############################################
+
+r,,performance_pump,Drehzahl Pumpe (30->08),,08,5022,CC5727,,,UCH,,%,,,,,,,,,,
+
+#################################
+# 3008502203cc1a27 Anlagendruck #
+#################################
+
+#r,,pressure,Anlagendruck (30->08),,08,5022,CC1A27,,,UCH,100,bar,,,,,,,,,,
+r,,pressure,Anlagendruck (30->08),,08,5022,CC1A27,,,UIN,100,bar,,,,,,,,,,
+
+
+#############################################
+# 3008502203cc9a01 Software Version Brenner #
+############################################
+
+r,,fw_version_burner,Brenner Software (30->08),,08,5022,CC9A01,,,UCH,100,,,,,,,,,,,
+
+#####################################
+# 3008502203cc2602 Anzahl Zündungen #
+#####################################
+
+r,,no_of_firing,Anzahl Zündungen (30->08),,08,5022,CC2602,,,UIN,,,,,,,,,,,,
+
+###############################
+# 3008502203cc4f27 Ionisation #
+###############################
+
+r,,ionisation,Ionisation (30->08),,08,5022,CC4F27,,,UCH,,,,,,,,,,,,
+
+####################################
+# 3008502203cc5e27 Anzahl Netz-Ein #
+####################################
+
+r,,no_of_power_on,Anzahl Netz-Ein (30->08),,08,5022,CC5E27,,,UIN,,,,,,,,,,,,
+
+############################################
+# 3008502203cc2a02 Betriebsstunden Brenner #
+############################################
+
+r,,op_hrs_heating,Betriebsstunden Brenner (30->08),,08,5022,CC2A02,,,UIN,,,,,,,,,,,,
+
+############################################
+# 3008502203cc2802 Betriebsstunden am Netz #
+############################################
+
+r,,op_hrs_supply,Betriebsstunden am Netz (30->08),,08,5022,CC2802,,,UIN,,,,,,,,,,,,
+
+
+############################################
+# 3008502203cc5427 Heizung Status?	   #
+############################################
+
+r,,uflags4,Heizung Status? uflags4,,08,5022,CC5427,,,UIN,,,,,,,,,,,,
+
+############################################
+# 3008502203cc5327 Heizung Status?	   #
+############################################
+
+r,,uflags5,Heizung Status? uflags5,,08,5022,CC5327,,,UIN,,,,,,,,,,,,
+
+# type (r;w;u;1-9),class,name,comment,QQ,ZZ,PBSB,ID,field1,part (m;s),type / templates,divider / values,unit,comment [1],field2,part (m;s) [1],type / templates [1],divider / values [1],unit [1],comment [2],field3,part (m;s) [2],type / templates [2],divider / values [2],unit [2],comment [3],field4,part (m;s) [3],type / templates [3],divider / values [3],unit [3],comment [4],field5,part (m;s) [4],type / templates [4],divider / values [4],unit [4],comment [5],field6,part (m;s) [5],type / templates [5],divider / values [5],unit [5],comment [6],field7,part (m;s) [6],type / templates [6],divider / values [6],unit [6],comment [7]
+u,BM0,JAHR,,,35,5022,112401,,,HEX:2,,,Jahr,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+u,BM0,temp_35_02,,,35,5022,4d2501,,,SIN,10,°C,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+u,BM0,SPR,,,35,5022,551301,,,HEX,,,Sprache,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+u,BM0,temp_35_04,,,35,5022,5c0100,,,SIN,10,°C,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r,BM0,ATM,,,35,5022,7e0c0a,,,SIN,10,°C,Aussentemperatur_mittel ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+u,BM0,TAG,,,35,5022,852201,,,HEX:2,,,Tag,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r,BM0,AT_MIN,,,35,5022,8ac002,,,SIN,10,°C,Aussentemperatur_min,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+u,BM0,temp_35_08,,,35,5022,8e6702,,,HEX:2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+u,BM0,MINUTEN,,,35,5022,a92601,,,HEX:2,,,Minuten,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+u,BM0,temp_35_10,,,35,5022,c2070a,,,HEX:2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+u,BM0,MONAT,,,35,5022,d92301,,,HEX:2,,,Monat,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r,BM0,AT_MAX,,,35,5022,eebf02,,,SIN,10,°C,Aussentemperatur_max,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+u,BM0,SEKUNDEN,,,35,5022,f52701,,,HEX:2,,,Sekunden,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+u,BM0,temp_35_14,,,35,5022,740c00,,,SIN,10,°C,Sekunden,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+u,BM0,temp_35_15,,,35,5022,091201,,,SIN,10,°C,Sekunden,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+u,BM0,temp_35_16,,,35,5022,fdf9fd,,,SIN,10,°C,Sekunden,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+u,BM0,temp_35_17,,,35,5022,541300,,,SIN,10,°C,Sekunden,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+u,BM0,temp_35_18,,,35,5022,9d1401,,,SIN,10,°C,Sekunden,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

@@ -1,0 +1,16 @@
+# type (r;w;u;1-9),class,name,comment,QQ,ZZ,PBSB,ID,field1,part (m;s),type / templates,divider / values,unit,comment [1],field2,part (m;s) [1],type / templates [1],divider / values [1],unit [1],comment [2],field3,part (m;s) [2],type / templates [2],divider / values [2],unit [2],comment [3],field4,part (m;s) [3],type / templates [3],divider / values [3],unit [3],comment [4],field5,part (m;s) [4],type / templates [4],divider / values [4],unit [4],comment [5],field6,part (m;s) [5],type / templates [5],divider / values [5],unit [5],comment [6],field7,part (m;s) [6],type / templates [6],divider / values [6],unit [6],comment [7]
+r,MM2,VF2,,,52,5022,900f00,,,SIN,10,°C,Vorlauffühler_Mischerkreis_2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r,MM2,temp_52_2,,,52,5022,5c0100,,,HEX:2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r,MM2,SP2,,,52,5022,2c0400,,,SIN,10,°C,Mischersolltemperatur_Mischerkreis_2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r,MM2,MI210,,,52,5022,45fbfd,,,UIN,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r,MM2,MI207,,,52,5022,618f01,,,SIN,10,°C,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r,MM2,MI202,,,52,5022,642800,,,SIN,10,°C,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r,MM2,temp_52_7,,,52,5022,6a210a,,,SIN,10,°C,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r,MM2,temp_52_8,,,52,5022,705200,,,HEX:2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r,MM2,MI201,,,52,5022,812b01,,,SIN,10,°C,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r,MM2,MI206,,,52,5022,c14201,,,UIN,,min,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r,MM2,MI203,,,52,5022,ed1101,,,SIN,10,°C,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r,MM2,temp_52_12,,,52,5022,42c702,,,SIN,10,°C,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r,MM2,temp_52_13,,,52,5022,142d00,,,SIN,10,°C,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r,MM2,temp_52_14,,,52,5022,214801,,,SIN,10,°C,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r,MM2,BM0_MM2,,,52,5014,,ST2,,HEX:2,,,Status2,VF_S,,FLR,,°C,Mischersolltemperatur,RT,,HEX,,°C,Raumtempeatur,ST,,HEX,,,Unklar,WW_S,,UCH,2,°C,Soll_Warmasser_*2,VF,,FLT,,°C,Vorlauffühler_Mischerkreis,XX,,HEX:7,,,Unklar

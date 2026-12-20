@@ -1,0 +1,46 @@
+# type (r;w;u;1-9),class,name,comment,QQ,ZZ,PBSB,ID,field1,part (m;s),type / templates,divider / values,unit,comment
+#
+# 20.12.2026: obwody bm i bm2 polaczone - to ten sam BM-2.
+# BM-2 ma dwa adresy: 35 = bezposredni obwod grzewczy (DHK, krzywa 38/57 °C),
+# 85 = obwod mieszacza (krzywa 20/37 °C, podlogowka) - definicje z 85 sa w 35..bm.csv.
+# Dawne bm2/* sa teraz w bm/: programmwahl -> ProgramSelect, korekty i krzywa DHK -> DHK_*,
+# antilegionellenfunktion -> zapis do A07, korrektur_aussentemperatur -> zapis do A15
+# (odczyty A07/A15 juz sa w 35..bm.csv, wartosci identyczne).
+#
+# Definicje rm2 (z cudzej instalacji z RM-2 pod 35) przeniesione na 75 - u Marcina RM-2 to 75
+# (cc7d27 odpowiada na 75, timeout na 35). Wentylacja/bateria/radio pominiete (RM-2 przewodowy).
+
+r,bm,ProgramSelect,Programmwahl (DHK),,35,5022,CC7427,value,,UIN,0x00=Standby;0x01=Auto;0x02=Permanent;0x03=Sparen,,Programmwahl
+w,bm,ProgramSelect,Programmwahl (DHK),,35,5023,007427,value,,UIN,0x00=Standby;0x01=Auto;0x02=Permanent;0x03=Sparen,,Programmwahl
+r,bm,DHK_SetValCorrection,Sollwertkorrektur DHK,,35,5022,CCB527,value,,SIN,10,K,Sollwertkorrektur DHK
+w,bm,DHK_SetValCorrection,Sollwertkorrektur DHK,,35,5023,00B527,value,,SIN,10,K,Sollwertkorrektur DHK
+r,bm,DHK_TempHtgCrvLow,Sockeltemperatur Heizkurve DHK,,35,5022,CC7B27,value,,SIN,10,°C,Sockeltemperatur Heizkurve
+w,bm,DHK_TempHtgCrvLow,Sockeltemperatur Heizkurve DHK,,35,5023,007B27,value,,SIN,10,°C,Sockeltemperatur Heizkurve
+r,bm,DHK_TempHtgCrvStrt,Startpunkt Heizkurve DHK,,35,5022,CC7E27,value,,SIN,10,°C,Startpunkt Heizkurve
+w,bm,DHK_TempHtgCrvStrt,Startpunkt Heizkurve DHK,,35,5023,007E27,value,,SIN,10,°C,Startpunkt Heizkurve
+r,bm,DHK_TempHtgCrvStd,Normaussentemperatur Heizkurve DHK,,35,5022,CC7F27,value,,SIN,10,°C,Normaussentemperatur Heizkurve
+w,bm,DHK_TempHtgCrvStd,Normaussentemperatur Heizkurve DHK,,35,5023,007F27,value,,SIN,10,°C,Normaussentemperatur Heizkurve
+r,bm,DHK_TempFlowHtgCrv,Vorlauftemperatur Heizkurve DHK,,35,5022,CC7C27,value,,SIN,10,°C,Vorlauftemperatur Heizkurve
+w,bm,DHK_TempFlowHtgCrv,Vorlauftemperatur Heizkurve DHK,,35,5023,007C27,value,,SIN,10,°C,Vorlauftemperatur Heizkurve
+w,bm,A07,Antilegionellenfunktion,,35,5023,000101,value,,UIN,0=Off;1=Mon;2=Tue;3=Wed;4=Thu;5=Fri;6=Sat;7=Sun;8=Daily,,Antilegionellenfunktion
+w,bm,A15,Korrektur Aussentemperatur,,35,5023,00A305,value,,SIN,10,K,Korrektur Aussentemperatur
+
+# RM-2 (adres 75)
+r,rm2,room_temperature_current,Temperatur am Bedienfeld,,75,5022,77b427,value,,SIN,10,°C,temperature
+r,rm2,flow_temperature_current,Vorlauf Istwert,,75,5022,000d00,value,,SIN,10,°C,temperature
+r,rm2,party_mode,Party mode,,75,5022,CC8527,mode,,UCH,0=off;1=on,,
+r,rm2,hotwater_temperature_desired,Warmwasser Solltemperatur eingestellt,,75,5022,CC1300,value,,SIN,10,°C
+r,rm2,room_sensor_matching,Anpassung Raumfuehler,,75,5022,CC0901,value,,SIN,10,K
+r,rm2,target_temperature_eco,Spar Zieltemperatur,,75,5022,CC0800,value,,SIN,10,°C,temperature
+r,rm2,target_temperature_day,Tag Zieltemperatur,,75,5022,CC7D27,value,,SIN,10,°C,temperature
+r,rm2,outside_temperature,Außentemperatur,,75,5022,CCD327,value,,SIN,10,°C
+r,rm2,time,Time from RM2,,75,5022,CCB127,time,,HEX,,,
+r,rm2,day_of_week,Wochentag,,75,5022,CC8215,value,,HEX,,,
+r,rm2,type_of_time_program,Type of time program,,75,5022,CC8115,value,,HEX,,,
+r,rm2,firmware,Firmware,,75,5022,CCC927,value,,HEX,,,
+# 20.12.2026: nastawy z panelu BM-2 dla obwodu bezposredniego (grzejniki) i CWU - potwierdzone
+# zmiana na panelu (odczyt) i zapisem z ebusd (5023 tag+param+wartosc, BM-2 tylko ACK -> "read timeout" to norma).
+r,bm,RadiatorRoomSet,Zadana pokojowa grzejniki (obwod bezposredni BM-2) - param 0x277d,,35,5022,cc7d27,value,,SIN,10,°C,Zadana pokojowa grzejniki
+w,bm,RadiatorRoomSet,Zadana pokojowa grzejniki (obwod bezposredni BM-2) - zakres 15-26,,35,5023,007d27,value,,SIN,10,°C,Zadana pokojowa grzejniki
+r,bm,DhwSet,Zadana temperatura CWU (BM-2) - param 0x0013,,35,5022,cc1300,value,,SIN,10,°C,Zadana CWU
+w,bm,DhwSet,Zadana temperatura CWU (BM-2) - zakres 40-60,,35,5023,001300,value,,SIN,10,°C,Zadana CWU

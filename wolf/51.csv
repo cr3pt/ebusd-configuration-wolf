@@ -1,0 +1,16 @@
+# type (r;w;u;1-9),class,name,comment,QQ,ZZ,PBSB,ID,field1,part (m;s),type / templates,divider / values,unit,comment [1],field2,part (m;s) [1],type / templates [1],divider / values [1],unit [1],comment [2],field3,part (m;s) [2],type / templates [2],divider / values [2],unit [2],comment [3],field4,part (m;s) [3],type / templates [3],divider / values [3],unit [3],comment [4],field5,part (m;s) [4],type / templates [4],divider / values [4],unit [4],comment [5],field6,part (m;s) [5],type / templates [5],divider / values [5],unit [5],comment [6],field7,part (m;s) [6],type / templates [6],divider / values [6],unit [6],comment [7]
+r,MM1,BM0_MM1,,70,51,5014,,ST2,m,HEX:2,,,Status2,VF_S,m,FLR,,°C,Mischersolltemperatur,RT,m,HEX,,°C,Raumtempeatur,ST,m,HEX,,,Unklar,WW_S,m,UCH,2,°C,Soll_Warmasser_*2,VF,,FLT,,°C,Vorlauffühler_Mischerkreis,XX,,HEX:7,,,Unklar
+r,MM1,MI101,,,51,5022,812b01,,,SIN,10,°C,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r,MM1,MI102,,,51,5022,642800,,,SIN,10,°C,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r,MM1,MI103,,,51,5022,ed1101,,,SIN,10,°C,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r,MM1,MI106,,,51,5022,c14201,,,UIN,,min,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r,MM1,MI107,,,51,5022,618f01,,,SIN,10,°C,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r,MM1,MI110,,,51,5022,45fbfd,,,UIN,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r,MM1,SP1,,,51,5022,2c0400,,,SIN,10,°C,Mischersolltemperatur_Mischerkreis_1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r,MM1,temp_51_12,,,51,5022,42c702,,,SIN,10,°C,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r,MM1,temp_51_13,,,51,5022,142d00,,,SIN,10,°C,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r,MM1,temp_51_14,,,51,5022,214801,,,SIN,10,°C,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r,MM1,temp_51_2,,,51,5022,5c0100,,,HEX:2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r,MM1,temp_51_8,,,51,5022,6a210a,,,SIN,10,°C,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r,MM1,temp_51_9,,,51,5022,705200,,,HEX:2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r,MM1,VF1,,,51,5022,900f00,,,SIN,10,°C,Vorlauffühler_Mischerkreis_1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
