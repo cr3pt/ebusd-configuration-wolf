@@ -21,6 +21,23 @@ def decode(values):
     for key, value in values.items():
         if type(value) is not int or not 0 <= value <= 65535:
             raise ValueError(f"{key}: oczekiwano liczby całkowitej 0..65535")
+    if "uflags4" in values:
+        states = (
+            "Wyłączony", "Styk spoczynkowy", "Przedmuch wstępny", "Zapłon",
+            "Stabilizacja", "Włączony", "Kontrola zaworów", "Przedmuch końcowy",
+            "Łagodny rozruch", "Blokada zapłonu", "Praca bez palnika",
+            "Klapa spalin", "Awaria", "Kontrola gradientu", "Ciśnienie gazu",
+            "Duża różnica temperatur", "Różnica temperatur KF",
+        )
+        code = values["uflags4"]
+        result["stan_palnika"] = states[code] if code < len(states) else None
+    if "tn370" in values and values["tn370"] != 0x8000:
+        result["palnik"] = bool(values["tn370"] & 8)
+    if "tn371" in values and values["tn371"] != 0x8000:
+        mask = values["tn371"]
+        for bit, field in [(0, "zaplon"), (1, "zawor1"), (2, "zawor2"), (4, "pompa")]:
+            result[field] = bool(mask & (1 << bit))
+        result["zawor3d"] = "CWU" if mask & 32 else "CO"
     for low, name in [(550, "starty"), (552, "godziny_zasilania")]:
         if f"tn{low}" in values and f"tn{low+1}" in values:
             result[name] = values[f"tn{low+1}"] * 65536 + values[f"tn{low}"]

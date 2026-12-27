@@ -53,14 +53,12 @@ r;w,betrd_bm,bm2,Betriebsdaten des Reglers (hier BM2) an den Feuerungsautomaten,
 # 3008502203cc5727 Drehzahl Pumpe in Prozent #
 ##############################################
 
-r,,performance_pump,Drehzahl Pumpe (30->08),,08,5022,CC5727,,,UCH,,%,,,,,,,,,,
 
 #################################
 # 3008502203cc1a27 Anlagendruck #
 #################################
 
 #r,,pressure,Anlagendruck (30->08),,08,5022,CC1A27,,,UCH,100,bar,,,,,,,,,,
-r,,pressure,Anlagendruck (30->08),,08,5022,CC1A27,,,UIN,100,bar,,,,,,,,,,
 
 
 #############################################
@@ -104,13 +102,11 @@ r5,,op_hrs_supply,Betriebsstunden am Netz (30->08),,08,5022,CC2802,,,UIN,,,,,,,,
 # 3008502203cc5427 Heizung Status?	   #
 ############################################
 
-r,,uflags4,Heizung Status? uflags4,,08,5022,CC5427,,,UIN,,,,,,,,,,,,
 
 ############################################
 # 3008502203cc5327 Heizung Status?	   #
 ############################################
 
-r,,uflags5,Heizung Status? uflags5,,08,5022,CC5327,,,UIN,,,,,,,,,,,,
 
 *r,feuerung,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 r,feuerung,hg01,HG 01 - Hysterese Vorlauftemperatur,,08,5022,842200,hysterese_vorlauf,,UIN,10,K,Hysterese Vorlauftemperatur (5-25),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

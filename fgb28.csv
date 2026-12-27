@@ -12,3 +12,17 @@ r,feuerung,hg91,HG 91 - Liczba uruchomień palnika,,08,5022,aa2602,brennerstarts
 r,feuerung,vorlauf_soll,Zadana temperatura zasilania,,08,5022,b80200,vorlauf_soll,,UIN,10,°C,Zadana temperatura zasilania
 r,feuerung,vorlauf_ist,Aktualna temperatura zasilania,,08,5022,280d00,vorlauf_ist,,UIN,10,°C,Aktualna temperatura zasilania
 r,feuerung,warmwasser_ist,Aktualna temperatura CWU,,08,5022,cc0e00,warmwasser_ist,,UIN,10,°C,Aktualna temperatura CWU
+# FGB - odczyty na żądanie z identyfikatorami obserwowanymi na magistrali
+r,feuerung,pressure,Ciśnienie instalacji,,08,5022,CC1A27,,,SIN,100,bar,TN10010
+r,feuerung,performance_pump,Wysterowanie pompy kotłowej,,08,5022,CC5727,,,UIN,,%,TN10071
+r,feuerung,uflags4,Stan palnika,,08,5022,CC5427,,,UIN,,,TN10068
+r,feuerung,uflags5,Tryb pracy kotła,,08,5022,CC5327,,,UIN,,,TN10067
+r,fgb28,powrot,Temperatura powrotu,,08,5022,CC1600,value,,SIN,10,°C,TN22
+r,fgb28,spaliny,Temperatura spalin,,08,5022,CC1D27,value,,SIN,10,°C,TN10013
+# Pasywne odpowiedzi kotła na zapytania regulatorów
+u,fgb28,spaliny_30,Temperatura spalin,30,08,5022,CC1D27,value,,SIN,10,°C,TN10013
+u,fgb28,spaliny_70,Temperatura spalin,70,08,5022,CC1D27,value,,SIN,10,°C,TN10013
+u,fgb28,spaliny_f1,Temperatura spalin,f1,08,5022,CC1D27,value,,SIN,10,°C,TN10013
+u,fgb28,tryb_kotla,Tryb pracy kotła,30,08,5022,CC5327,value,,UIN,0=Test;1=Rozruch;2=Ochrona CO przed mrozem;3=Ochrona CWU przed mrozem;4=Tryb kominiarski;5=Tryb kombinowany;6=Praca równoległa;7=Grzanie CWU;8=Wybieg CWU;9=Minimalny czas pracy kombinowanej;10=Ogrzewanie CO;11=Wybieg pompy CO;12=Ochrona przed mrozem;13=Czuwanie;14=Kaskada;15=Sterowanie nadrzędne;16=Kalibracja;17=Kalibracja CO;18=Kalibracja CWU;19=Kalibracja pracy kombinowanej;20=Szybki start CWU;21=Blokada zewnętrzna;32768=N/A,,TN10067
+u,fgb28,wyjscia_70,Wyjścia kotła,70,08,5022,CC7301,zaplon,,BI0,0=Wyłączony;1=Włączony,,Zapłon,zawor1,,BI1,0=Wyłączony;1=Włączony,,Zawór 1,zawor2,,BI2,0=Wyłączony;1=Włączony,,Zawór 2,pompa,,BI4,0=Wyłączona;1=Włączona,,Pompa kotłowa,zawor3d,,BI5,0=CO;1=CWU,,Zawór trójdrogowy,rezerwa,,IGN:1,,,
+u,fgb28,wyjscia_f1,Wyjścia kotła,f1,08,5022,CC7301,zaplon,,BI0,0=Wyłączony;1=Włączony,,Zapłon,zawor1,,BI1,0=Wyłączony;1=Włączony,,Zawór 1,zawor2,,BI2,0=Wyłączony;1=Włączony,,Zawór 2,pompa,,BI4,0=Wyłączona;1=Włączona,,Pompa kotłowa,zawor3d,,BI5,0=CO;1=CWU,,Zawór trójdrogowy,rezerwa,,IGN:1,,,

@@ -121,10 +121,10 @@ u,fha,,PM001,FHA Op Status 02,30,08,5022,cc0200,TempBoilerSet,,SIN,10,°C,
 u,fha,,PM003,FHA Op Status 03,30,08,5022,cc0c00,TempOutdoor,,SIN,10,°C,
 u,fha,,PM004,FHA Op Status 04,30,08,5022,cc0d00,TempBoiler,,SIN,10,°C,
 u,fha,,PM005,FHA Op Status 05,30,08,5022,cc0e00,TempDhw,,SIN,10,°C,
-u,fha,,PM008,FHA Op Status 06,30,08,5022,cc1600,TempReturn,,SIN,10,°C,
+u,fha,,PM008,Temperatura powrotu,30,08,5022,cc1600,TempReturn,,SIN,10,°C,
 u,fha,,Pa013,FHA Op Status 07,30,08,5022,cc2d00,MI17,,UIN,0x8000=N/A,,this goes to MM-1
 u,fha,,PM025,FHA Op Status 11,30,08,5022,cc6f01,Capacity,,UIN,,%,
-u,fha,,PM026,FHA Op Status 12,30,08,5022,cc7301,value,,UIN,,,Unknown_0
+u,fha,,PM026,Maska wyjść kotła,30,08,5022,cc7301,value,,UIN,,,Maska wyjść kotła
 u,fha,,PM031,FHA Op Status 13,30,08,5022,cc9a01,FwVersionFHA,,UIN,100,,
 u,fha,,PM032L,FHA Op Status 21,,08,5022,cc2602,CompStarts,,UIN,,,  
 u,fha,,PM032H,FHA Op Status 22,,08,5022,cc2702,CompStarts_HB,,UIN,,,
@@ -132,12 +132,12 @@ u,fha,,PM033,FHA Op Status 24,30,08,5022,cc2a02,CompHrs,,UIN,,hours,
 u,fha,,PM043,FHA Op Status 33,30,08,5022,ccd917,Flow,,UIN,10,L/min,
 u,fha,,PM045,FHA Op Status 41,30,08,5022,cc1627,Input_E1,,UIN,0xfe40=Open;0x7d0=Closed,,
 # WYL. 20.12.2026 - przez 24 h tylko brak danych (0x8000/N/A): u,fha,,PM046,FHA Op Status 42,30,08,5022,cc1727,TempHeader,,SIN,10,°C,
-u,fha,,PM047,FHA Op Status 43,30,08,5022,cc1a27,P_Circuit,,UIN,100,bar,
+u,fha,,PM047,Ciśnienie instalacji,30,08,5022,cc1a27,P_Circuit,,SIN,100,bar,
 # WYL. 20.12.2026 - przez 24 h tylko brak danych (0x8000/N/A): u,fha,,PM048,FHA Op Status 44,30,08,5022,cc3127,value,,UIN,0x8000=N/A,,N_A_Unknown
 # WYL. 20.12.2026 - przez 24 h tylko brak danych (0x8000/N/A): u,fha,,PM049,FHA Op Status 45,30,08,5022,cc3727,value,,UIN,,,Unknown_14
 u,fha,,PM050,FHA Op Status 45,30,08,5022,cc3827,value,,UIN,,,Unknown_
-u,fha,,PM051,FHA Op Status 46,30,08,5022,cc5427,value,,UIN,0x8000=N/A,,Unknown_N_A
-u,fha,,PM052,FHA Op Status 47,30,08,5022,cc5727,RotSpeed,,UIN,,%,
+u,fha,,PM051,Stan palnika,30,08,5022,cc5427,value,,UIN,0x8000=N/A,,Stan palnika
+u,fha,,PM052,Wysterowanie pompy kotłowej,30,08,5022,cc5727,RotSpeed,,UIN,,%,
 # WYL. 20.12.2026 - przez 24 h tylko brak danych (0x8000/N/A): u,fha,,PM053,FHA Op Status 48,30,08,5022,cc5927,value,,UIN,0x8000=N/A,,Unknown_N_A
 u,fha,,PM054,FHA Op Status 49,30,08,5022,cc5e27,NoPowerOn,,UIN,,,
 u,fha,,PM055,FHA Op Status 50,30,08,5022,cc6327,FanSpeed,,UIN,,rpm,
@@ -252,7 +252,7 @@ u,mm,,PM041,MI05 - Configuration,30,51,5022,cc210a,Configuration,,UIN,,,
 
 #
 # Command from FHA to Mixer Unit MM1 - The command has data including Mixer Set Temperature (D2B - Mdata bytes 3&4)
-u,mm,,FS101_FS102_FS103_FS104,FHA Op Status 01,70,51,5014,,MixerStatus,,UIR,0=Standby;1=Pump on;2=Mdwn;3=P+Mdwn;4=Mup;5=P+Mup,,,TempFloor,,D2B,,°C,,p1,,HEX:4,,,
+u,mm,,FS101_FS102_FS103_FS104,Stan mieszacza i temperatura obiegu,70,51,5014,,MixerStatus,,UIR,0=Standby;1=Pump on;2=Mdwn;3=P+Mdwn;4=Mup;5=P+Mup,,,TempFloor,,D2B,,°C,,p1,,HEX:4,,,
 
 # Broadcast messages
 u,bm,,BM2_target,room controller target values,f1,fe,0800,,N_A,,D2B,,,,TempOutdoor,,D2B,,°C,,N_A,,D2B,,,,TempDhwSet,,D2B,,°C,DHW set temperature

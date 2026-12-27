@@ -6,8 +6,40 @@ Zgodność z FGB-28 wymaga pomiarów. BM-2, RM-2 i MM zachowują dotychczasowe d
 
 ## Konfiguracja główna
 
-Przy scanconfig: true główny fgb28.csv udostępnia 13 odczytów bez
-automatycznego odpytywania. Dziewięć przeniesiono z wolf/15.csv.
+Przy scanconfig: true główny fgb28.csv udostępnia 19 odczytów bez
+automatycznego odpytywania oraz 6 pasywnych definicji. Przy aktualizacji
+uwzględnij też wolf/15.csv i wolf/listener.csv.
+
+### Odczyty sprawdzone na ramkach z 18 grudnia
+
+Interpretacja według szablonu FGB z [wolf-registers](https://github.com/vgropp/wolf-registers)
+oraz [metadanych ISM7](https://github.com/zivillian/ism7mqtt/tree/master/src/ism7mqtt/Resources).
+Zachowano prefiks CC występujący na tej magistrali.
+
+| Obwód i pole | TN | Przykład |
+|---|---|---|
+| feuerung pressure | 10010 | 2,60 bar |
+| feuerung performance_pump | 10071 | 90% |
+| feuerung uflags4 | 10068 | 5 – palnik włączony |
+| feuerung uflags5 | 10067 | 7 – grzanie CWU |
+| fgb28 powrot | 22 | 53,6°C |
+| fgb28 spaliny | 10013 | 55,5°C |
+
+uflags4 i uflags5 pozostają liczbami. tryb_kotla podaje polski opis
+trybu z ramek 30 → 08. spaliny_30, spaliny_70 i spaliny_f1 pochodzą
+od różnych nadawców. wyjscia_70 i wyjscia_f1 rozbijają TN371 na bity.
+Brak danych do czasu odebrania danej ramki jest normalny.
+Dla 30 → 08 pozostaje surowy odczyt fha PM026 w listener.csv.
+Aby przeliczyć maskę i stan palnika lokalnie, wykonaj w tym katalogu
+
+    echo '{"tn371":190,"uflags4":5}' | python3 decode.py
+
+Nie zmieniono adresów regulatorów. W skanie ID 0x37 różni się od
+0x38 w szablonie RM-2. Dla MM pozostaje pasywny telegram 70 → 51
+o kodzie 5014. Nie utożsamiaj go z odczytem 5022 tego samego modułu.
+
+### Pozostałe odczyty
+
 Aktualizuj oba pliki razem. temp_burner wcześniej miał priorytet 2.
 performance_burner ma teraz typ UIN zgodny z długością odpowiedzi.
 
