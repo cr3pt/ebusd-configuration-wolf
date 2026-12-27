@@ -6,19 +6,26 @@ Zgodność z FGB-28 wymaga pomiarów. BM-2, RM-2 i MM zachowują dotychczasowe d
 
 ## Konfiguracja główna
 
-Przy scanconfig: true plik fgb28.csv w katalogu głównym dodaje 16 odczytów
-na żądanie. Po aktualizacji sprawdź w logu załadowanie fgb28.csv oraz
-wolf/15.csv. Polecenie ebusctl find -c fgb28 pokazuje nowe definicje.
-Bez wolf/15.csv może brakować części istniejących danych. Nie dodawaj
-diagnostics.csv.example do tej konfiguracji.
+Przy scanconfig: true główny fgb28.csv udostępnia 13 odczytów bez
+automatycznego odpytywania. Dziewięć przeniesiono z wolf/15.csv.
+Aktualizuj oba pliki razem. temp_burner wcześniej miał priorytet 2.
+performance_burner ma teraz typ UIN zgodny z długością odpowiedzi.
 
-W wolf/15.csv zachowano oryginalne nazwy i typy obwodu feuerung.
-Do decode.py przekaż hg91 jako tn550 i hg9x jako tn552.
-hg80 odpowiada tn553, a hg81 do hg89 kolejno tn555 do tn563.
-Dla tych dziesięciu pól HEX:2 podaj w JSON ciąg dwóch bajtów w kolejności
-z ebusd, np. "hg81":"01 02". Dekoder sam przeliczy je na liczbę.
-Stare opisy HG80–89 nie potwierdzają znaczenia danych na FGB-28.
-Nowe odczyty nie mają własnego harmonogramu odpytywania.
+| Obwód | Nazwy | Odczyty z FGB-28 |
+|---|---|---|
+| feuerung | hg91, hg9x, hg90 | 39691 startów, 45718 h zasilania, 6774 h pracy palnika |
+| feuerung | vorlauf_ist, vorlauf_soll, warmwasser_ist | 26,3°C, 75,0°C, 46,0°C |
+| feuerung | hg75 | 0 l/min |
+| betrd_bm | temp_burner, performance_burner | 26,4°C, 0% |
+| fgb28 | tn370, tn371, tn551, tn553 | same zera |
+
+To interpretacja jednej serii pomiarów. Zera nie potwierdzają skali ani
+znaczenia rejestru. Dekoder przyjmuje hg91 i hg9x jako aliasy tn550 i tn552.
+
+TN374, TN914 i TN555–574 zwracały 0x8000. W głównym fgb28.csv pominięto
+te odczyty. Nie wynika z tego, że kocioł nie ma zapisanych błędów.
+Stare opisy HG80–89 w wolf/15.csv nie są potwierdzone dla FGB-28.
+Dekoder pomija pary historii zawierające 0x8000. Nie filtruje liczników.
 
 ## Osobny profil testowy
 

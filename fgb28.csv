@@ -1,17 +1,14 @@
-# FGB-28: realResi CGG-2 hypotheses, read on demand. See experiments/fgb28/README.md
+# FGB-28: read on demand. See experiments/fgb28/README.md for observed replies.
 r,fgb28,tn370,Wejścia (maska),,08,5022,4D7201,value,,UIN,,,TN370
 r,fgb28,tn371,Wyjścia (maska),,08,5022,117301,value,,UIN,,,TN371
-r,fgb28,tn374,Stan kotła,,08,5022,617601,value,,UIN,,,TN374
 r,fgb28,tn551,Starty palnika MSW,,08,5022,F62702,value,,UIN,,,TN551
-r,fgb28,tn564,Historia 5 - czas surowy,,08,5022,A23402,value,,UIN,,,TN564
-r,fgb28,tn565,Historia 6 - kod surowy,,08,5022,FE3502,value,,UIN,,,TN565
-r,fgb28,tn566,Historia 6 - czas surowy,,08,5022,1A3602,value,,UIN,,,TN566
-r,fgb28,tn567,Historia 7 - kod surowy,,08,5022,463702,value,,UIN,,,TN567
-r,fgb28,tn568,Historia 7 - czas surowy,,08,5022,D63802,value,,UIN,,,TN568
-r,fgb28,tn569,Historia 8 - kod surowy,,08,5022,8A3902,value,,UIN,,,TN569
-r,fgb28,tn570,Historia 8 - czas surowy,,08,5022,6E3A02,value,,UIN,,,TN570
-r,fgb28,tn571,Historia 9 - kod surowy,,08,5022,323B02,value,,UIN,,,TN571
-r,fgb28,tn572,Historia 9 - czas surowy,,08,5022,FA3C02,value,,UIN,,,TN572
-r,fgb28,tn573,Historia 10 - kod surowy,,08,5022,A63D02,value,,UIN,,,TN573
-r,fgb28,tn574,Historia 10 - czas surowy,,08,5022,423E02,value,,UIN,,,TN574
-r,fgb28,tn914,Wentylator spalin,,08,5022,FB9203,value,,UIN,,rpm,TN914
+r,fgb28,tn553,Godziny zasilania MSW,,08,5022,CC2902,value,,UIN,,,TN553
+r,betrd_bm,temp_burner,Kesseltemperatur (30->08),,08,5022,CC0D00,,,UIN,10,°C,
+r,betrd_bm,performance_burner,GeraeteLeistung (30->08),,08,5022,CC6F01,,,UIN,,%,
+r,feuerung,hg75,HG 75 - Warmwasserdurchsatz,,08,5022,316c01,ww_durchsatz,,UIN,,l/min,Warmwasserdurchsatz
+r,feuerung,hg9x,HG 9x - Netzbetriebsstunden,,08,5022,662802,betriebsstunden_netz,,UIN,,hours,Netzbetriebsstunden
+r,feuerung,hg90,HG 90 - Brennerbetriebsstunden,,08,5022,de2a02,betriebsstunden_brenner,,UIN,,hours,Brennerbetriebsstunden
+r,feuerung,hg91,HG 91 - Brennerstarts,,08,5022,aa2602,brennerstarts,,UIN,,Starts,Brennerstarts
+r,feuerung,vorlauf_soll,Vorlauf Sollwert,,08,5022,b80200,vorlauf_soll,,UIN,10,°C,Vorlauf Solltemperatur
+r,feuerung,vorlauf_ist,Vorlauf Istwert,,08,5022,280d00,vorlauf_ist,,UIN,10,°C,Vorlauf Ist-Temperatur
+r,feuerung,warmwasser_ist,Warmwasser Ist-Temperatur,,08,5022,cc0e00,warmwasser_ist,,UIN,10,°C,Warmwasser Ist-Temperatur

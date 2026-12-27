@@ -5,6 +5,11 @@ import sys
 
 def decode(values):
     values = dict(values)
+    for alias, tn in (("hg91", "tn550"), ("hg9x", "tn552")):
+        if alias in values:
+            if tn in values:
+                raise ValueError(f"{alias}: podano również {tn}")
+            values[tn] = values.pop(alias)
     for index, tn in enumerate([553, *range(555, 564)], start=80):
         key = f"hg{index}"
         if key in values:
@@ -22,6 +27,8 @@ def decode(values):
     for n in range(555, 575, 2):
         if f"tn{n}" in values and f"tn{n+1}" in values:
             raw = values[f"tn{n}"]
+            if 0x8000 in (raw, values[f"tn{n+1}"]):
+                continue
             result[f"slot_{(n-555)//2+1}"] = {
                 "kod": raw & 255, "bajt_dodatkowy": raw >> 8,
                 "czas_lsw": values[f"tn{n+1}"],
