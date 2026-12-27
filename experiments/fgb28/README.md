@@ -4,6 +4,22 @@
 oraz [opis CGG-2 z BM](https://github.com/realResi/ebusd-wolf-cgg2).
 Zgodność z FGB-28 wymaga pomiarów. BM-2, RM-2 i MM zachowują dotychczasowe definicje.
 
+## Konfiguracja główna
+
+Przy scanconfig: true plik fgb28.csv w katalogu głównym dodaje 16 odczytów
+na żądanie. Po aktualizacji sprawdź w logu załadowanie fgb28.csv oraz
+wolf/15.csv. Polecenie ebusctl find -c fgb28 pokazuje nowe definicje.
+Bez wolf/15.csv może brakować części istniejących danych. Nie dodawaj
+diagnostics.csv.example do tej konfiguracji.
+
+W wolf/15.csv zachowano oryginalne nazwy i typy obwodu feuerung.
+Do decode.py przekaż hg91 jako tn550 i hg9x jako tn552.
+hg80 odpowiada tn553, a hg81 do hg89 kolejno tn555 do tn563.
+Dla tych dziesięciu pól HEX:2 podaj w JSON ciąg dwóch bajtów w kolejności
+z ebusd, np. "hg81":"01 02". Dekoder sam przeliczy je na liczbę.
+Stare opisy HG80–89 nie potwierdzają znaczenia danych na FGB-28.
+Nowe odczyty nie mają własnego harmonogramu odpytywania.
+
 ## Osobny profil testowy
 
 Plik diagnostics.csv.example nie jest automatycznie ładowany.

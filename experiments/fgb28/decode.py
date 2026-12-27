@@ -4,6 +4,14 @@ import sys
 
 
 def decode(values):
+    values = dict(values)
+    for index, tn in enumerate([553, *range(555, 564)], start=80):
+        key = f"hg{index}"
+        if key in values:
+            data = bytes.fromhex(values.pop(key))
+            if len(data) != 2 or f"tn{tn}" in values:
+                raise ValueError(f"{key}: wymagane dwa bajty i jeden wpis na rejestr")
+            values[f"tn{tn}"] = int.from_bytes(data, "little")
     result = {}
     for key, value in values.items():
         if type(value) is not int or not 0 <= value <= 65535:
