@@ -1,0 +1,88 @@
+# Pakiet Home Assistant. Wyłącznie subskrypcje, bez tematów poleceń.
+mqtt:
+  binary_sensor:
+    - name: "FGB płomień"
+      unique_id: wolf_fgb28_flame
+      default_entity_id: binary_sensor.fgb_plomien
+      state_topic: ebusd/fha/FHA_status_a
+      value_template: "{{ {0:'OFF', 1:'ON'}.get(value_json.flame.value, 'None') }}"
+      expire_after: 90
+    - name: "FGB pompa kotłowa"
+      unique_id: wolf_fgb28_pump
+      default_entity_id: binary_sensor.fgb_pompa
+      state_topic: ebusd/fha/FHA_status_a
+      value_template: "{{ {0:'OFF', 1:'ON'}.get(value_json.pump.value, 'None') }}"
+      expire_after: 90
+  sensor:
+    - name: "FGB modulacja palnika"
+      unique_id: wolf_fgb28_modulation
+      default_entity_id: sensor.fgb_modulacja
+      state_topic: ebusd/fha/PM025
+      value_template: >-
+        {% set v = value_json.Capacity.value | float(none) %}
+        {{ v if v is not none and 0 <= v <= 100 else none }}
+      unit_of_measurement: "%"
+      state_class: measurement
+      expire_after: 240
+    - name: "FGB wysterowanie pompy"
+      unique_id: wolf_fgb28_pump_speed
+      default_entity_id: sensor.fgb_wysterowanie_pompy
+      state_topic: ebusd/fha/PM052
+      value_template: >-
+        {% set v = value_json.RotSpeed.value | float(none) %}
+        {{ v if v is not none and 0 <= v <= 100 else none }}
+      unit_of_measurement: "%"
+      state_class: measurement
+      expire_after: 180
+    - name: "FGB żądanie regulatora"
+      unique_id: wolf_fgb28_demand
+      default_entity_id: sensor.fgb_zadanie
+      state_topic: ebusd/kaskada/Demand_f1_10
+      value_template: >-
+        {{ {'hotwater':'CWU','heating':'CO','off':'Brak'}.get(value_json.status.value, 'Inne') }}
+      expire_after: 100
+    - name: "FGB stan mieszacza"
+      unique_id: wolf_fgb28_mixer
+      default_entity_id: sensor.fgb_mieszacz
+      state_topic: ebusd/mm/FS101_FS102_FS103_FS104
+      value_template: >-
+        {{ {'Standby':'Czuwanie','Pump on':'Pompa pracuje','Mdwn':'Zamykanie',
+            'P+Mdwn':'Pompa i zamykanie','Mup':'Otwieranie',
+            'P+Mup':'Pompa i otwieranie'}.get(value_json.MixerStatus.value, 'Nieznany') }}
+      expire_after: 100
+    - name: "FGB tryb sterownika"
+      unique_id: wolf_fgb28_controller
+      default_entity_id: sensor.fgb_tryb_sterownika
+      state_topic: ebusd/fgb28/tryb_kotla
+      value_template: >-
+        {% set v = value_json.value.value %}
+        {{ 'Sterowanie kaskadowe (14)' if v == 'Kaskada' else v }}
+      expire_after: 240
+
+template:
+  - sensor:
+      - name: "FGB praca palnika"
+        unique_id: wolf_fgb28_operation
+        availability: "{{ states('binary_sensor.fgb_plomien') in ['on','off'] }}"
+        state: >-
+          {% set demand = states('sensor.fgb_zadanie') %}
+          {{ 'Postój' if is_state('binary_sensor.fgb_plomien','off')
+             else demand if demand in ['CO','CWU'] else 'Płomień bez rozpoznanego trybu' }}
+
+sensor:
+  - platform: history_stats
+    name: "FGB czas płomienia 24 h"
+    entity_id: binary_sensor.fgb_plomien
+    state: "on"
+    type: time
+    end: "{{ now() }}"
+    duration:
+      hours: 24
+  - platform: history_stats
+    name: "FGB okresy płomienia 24 h"
+    entity_id: binary_sensor.fgb_plomien
+    state: "on"
+    type: count
+    end: "{{ now() }}"
+    duration:
+      hours: 24

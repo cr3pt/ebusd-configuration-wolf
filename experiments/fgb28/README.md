@@ -7,7 +7,7 @@ Zgodność z FGB-28 wymaga pomiarów. BM-2, RM-2 i MM zachowują dotychczasowe d
 ## Konfiguracja główna
 
 Przy scanconfig: true główny fgb28.csv udostępnia 19 odczytów bez
-automatycznego odpytywania oraz 6 pasywnych definicji. Przy aktualizacji
+automatycznego odpytywania oraz 8 pasywnych definicji. Przy aktualizacji
 uwzględnij też wolf/15.csv i wolf/listener.csv.
 
 ### Odczyty sprawdzone na ramkach z 18 grudnia
