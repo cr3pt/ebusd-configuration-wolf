@@ -30,9 +30,9 @@ trybu z ramek 30 → 08. spaliny_30, spaliny_70 i spaliny_f1 pochodzą
 od różnych nadawców. wyjscia_70 i wyjscia_f1 rozbijają TN371 na bity.
 Brak danych do czasu odebrania danej ramki jest normalny.
 Dla 30 → 08 pozostaje surowy odczyt fha PM026 w listener.csv.
-Aby przeliczyć maskę i stan palnika lokalnie, wykonaj w katalogu głównym repozytorium
+Aby przeliczyć maskę i stan palnika lokalnie, wykonaj w katalogu głównym Satuy
 
-    echo '{"tn371":190,"uflags4":5}' | python3 tests/fgb_decode.py
+    echo '{"tn371":190,"uflags4":5}' | python3 tools/fgb_decode.py
 
 Nie zmieniono adresów regulatorów. W skanie ID 0x37 różni się od
 0x38 w szablonie RM-2. Dla MM pozostaje pasywny telegram 70 → 51
@@ -61,9 +61,9 @@ Dekoder pomija pary historii zawierające 0x8000. Nie filtruje liczników.
 
 ## Liczniki i historia offline
 
-W katalogu głównym repozytorium podaj dziesiętne wartości z odczytów bez jednostek.
+W katalogu głównym Satuy podaj dziesiętne wartości z odczytów bez jednostek.
 
-    echo '{"tn550":2,"tn551":1,"tn552":40,"tn553":0,"tn555":513,"tn556":39}' | python3 tests/fgb_decode.py
+    echo '{"tn550":2,"tn551":1,"tn552":40,"tn553":0,"tn555":513,"tn556":39}' | python3 tools/fgb_decode.py
 
 Przykład daje 65538 startów, 40 godzin i kod 1 z dodatkowym bajtem 2.
 Dekoder pomija niepełne pary. Dla liczników odczytaj starsze słowo
@@ -79,6 +79,4 @@ Zestaw wyniki z historią BM-2 przed zmianą HG80–89.
 są częścią Satuy. W panelu Wtyczki → eBUS wybierz „Dodaj profil Wolf FGB-28”.
 Instrukcję analizy cykli zawiera tools/EBUSD_COLLECT.md w repozytorium Satuy.
 
-Testy offline uruchom z katalogu głównego konfiguracji ebusd.
-
-    python3 -m unittest discover -s tests
+[Dekoder i testy ramek](https://github.com/cr3pt/satel_tuya_bridge/blob/master/tools/EBUSD_COLLECT.md) są w repozytorium Satuy.
