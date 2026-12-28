@@ -1,4 +1,4 @@
-# FGB-28 — eksperymentalna diagnostyka
+# FGB-28 — odczyty i diagnostyka
 
 Źródłem adresów i interpretacji są [definicje realResi](https://github.com/realResi/ebusd-wolf-cgg2/blob/HEAD/15.csv)
 oraz [opis CGG-2 z BM](https://github.com/realResi/ebusd-wolf-cgg2).
@@ -30,9 +30,9 @@ trybu z ramek 30 → 08. spaliny_30, spaliny_70 i spaliny_f1 pochodzą
 od różnych nadawców. wyjscia_70 i wyjscia_f1 rozbijają TN371 na bity.
 Brak danych do czasu odebrania danej ramki jest normalny.
 Dla 30 → 08 pozostaje surowy odczyt fha PM026 w listener.csv.
-Aby przeliczyć maskę i stan palnika lokalnie, wykonaj w tym katalogu
+Aby przeliczyć maskę i stan palnika lokalnie, wykonaj w katalogu głównym repozytorium
 
-    echo '{"tn371":190,"uflags4":5}' | python3 decode.py
+    echo '{"tn371":190,"uflags4":5}' | python3 tests/fgb_decode.py
 
 Nie zmieniono adresów regulatorów. W skanie ID 0x37 różni się od
 0x38 w szablonie RM-2. Dla MM pozostaje pasywny telegram 70 → 51
@@ -40,7 +40,7 @@ o kodzie 5014. Nie utożsamiaj go z odczytem 5022 tego samego modułu.
 
 ### Pozostałe odczyty
 
-Aktualizuj oba pliki razem. temp_burner wcześniej miał priorytet 2.
+temp_burner wcześniej miał priorytet 2.
 performance_burner ma teraz typ UIN zgodny z długością odpowiedzi.
 
 | Obwód | Nazwy | Odczyty z FGB-28 |
@@ -59,38 +59,11 @@ te odczyty. Nie wynika z tego, że kocioł nie ma zapisanych błędów.
 Stare opisy HG80–89 w wolf/15.csv nie są potwierdzone dla FGB-28.
 Dekoder pomija pary historii zawierające 0x8000. Nie filtruje liczników.
 
-## Osobny profil testowy
-
-Plik diagnostics.csv.example nie jest automatycznie ładowany.
-W osobnym pustym katalogu konfiguracji umieść jego kopię pod nazwą
-08.csv. Ustaw ten katalog jako --configpath bez --scanconfig.
-Nie łącz profilu z wolf/15.csv ani wolf/08.csv. Te same identyfikatory
-mają tam inne nazwy lub znaczenia, m.in. 3A2902 jako HG80.
-Nie uruchamiaj drugiego procesu na tym samym adapterze.
-
-Przed podłączeniem sprawdź profil offline, podstawiając właściwą ścieżkę.
-
-    ebusd --checkconfig --configpath=/sciezka/do/profilu
-
-Po potwierdzeniu adresu kotła 08 w swojej instalacji wykonuj pojedyncze
-odczyty na żądanie. Odczyt wysyła zapytanie na magistralę.
-
-    ebusctl read -f -c fgb28 tn374
-    ebusctl read -f -c fgb28 tn370
-    ebusctl read -f -c fgb28 tn371
-    ebusctl read -f -c fgb28 tn914
-
-Porównaj TN374 z BM-2 podczas postoju, CO i CWU. Na CGG-2 obserwowano
-0 postój, 2 grzanie CO, 3 zapotrzebowanie, 5 blokadę ponownego startu,
-6 wybieg CO, 15 ładowanie CWU i 17 wybieg CWU. TN370 i TN371 pozostają
-surowymi maskami wejść i wyjść. TN914 porównaj z obrotami wentylatora.
-Przy braku odpowiedzi nie traktuj wyniku jako zera.
-
 ## Liczniki i historia offline
 
-W tym katalogu podaj dziesiętne wartości z odczytów bez jednostek.
+W katalogu głównym repozytorium podaj dziesiętne wartości z odczytów bez jednostek.
 
-    echo '{"tn550":2,"tn551":1,"tn552":40,"tn553":0,"tn555":513,"tn556":39}' | python3 decode.py
+    echo '{"tn550":2,"tn551":1,"tn552":40,"tn553":0,"tn555":513,"tn556":39}' | python3 tests/fgb_decode.py
 
 Przykład daje 65538 startów, 40 godzin i kod 1 z dodatkowym bajtem 2.
 Dekoder pomija niepełne pary. Dla liczników odczytaj starsze słowo
@@ -99,5 +72,13 @@ TN550/551 to starty, TN552/553 to godziny zasilania (młodsze/starsze).
 TN555–574 to dziesięć par. Na CGG-2 slot 1 jest najstarszy, slot 10
 najnowszy. Czas to młodsze słowo licznika godzin, bez daty kalendarzowej.
 Zestaw wyniki z historią BM-2 przed zmianą HG80–89.
-Powrót do poprzedniego profilu wymaga przywrócenia poprzednich opcji
---configpath i --scanconfig.
+
+## Satuy
+
+[Profil czujników i analizator](https://github.com/cr3pt/satel_tuya_bridge)
+są częścią Satuy. W panelu Wtyczki → eBUS wybierz „Dodaj profil Wolf FGB-28”.
+Instrukcję analizy cykli zawiera tools/EBUSD_COLLECT.md w repozytorium Satuy.
+
+Testy offline uruchom z katalogu głównego konfiguracji ebusd.
+
+    python3 -m unittest discover -s tests

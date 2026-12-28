@@ -1,4 +1,4 @@
-# FGB-28: read on demand. See experiments/fgb28/README.md for observed replies.
+# FGB-28 - opis odczytów w docs/FGB-28.md
 r,fgb28,tn370,Wejścia (maska),,08,5022,4D7201,value,,UIN,,,TN370
 r,fgb28,tn371,Wyjścia (maska),,08,5022,117301,value,,UIN,,,TN371
 r,fgb28,tn551,Licznik uruchomień palnika (starsze słowo),,08,5022,F62702,value,,UIN,,,TN551
