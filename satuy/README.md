@@ -33,3 +33,21 @@ podczas pracy, z ważnością 100 s. Przy sprzecznych lub brakujących
 żądaniach oznacza tryb jako niepewny. Pomija cykle przecięte przerwą
 w próbkach płomienia powyżej 90 s i niepełne cykle na granicach pliku.
 Czas w CSV jest lokalny dla Polski. Granice zależą od częstości próbkowania.
+
+## Postój CO
+
+Domyślna blokada w analizie wynosi 20 minut zgodnie z nastawą tej instalacji.
+Opcja `--blokada-min 20` służy wyłącznie do porównania w CSV.
+Ostatnia kolumna to czas od zaniku płomienia do zapłonu pomniejszony
+o blokadę, tylko między kolejnymi pełnymi cyklami CO. Po luce w danych
+lub przy zmianie trybu pole pozostaje puste. Znaczniki MQTT są przybliżone.
+
+## Przygotowanie kopii konfiguracji Satuy
+
+Zamiast ręcznego dodawania wpisów można uruchomić skrypt z PyYAML.
+
+    python3 satuy/scal.py /ścieżka/do/sensors.yaml sensors.propozycja.yaml
+
+Skrypt wymaga niepustej listy blokowej sensors. Zachowuje treść istniejących
+wpisów, pomija zajęte nazwy i tematy, odmawia nadpisania pliku wynikowego.
+Nie przeładowuje Satuy i nie łączy się z urządzeniami.
