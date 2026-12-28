@@ -3,7 +3,7 @@ import csv
 from pathlib import Path
 import unittest
 
-from decode import decode
+from fgb_decode import decode
 
 
 class FgbFrames(unittest.TestCase):
@@ -21,7 +21,7 @@ class FgbFrames(unittest.TestCase):
             'b80200': ('02ee02', 75),
         }
         values = {}
-        with (Path(__file__).resolve().parents[2] / 'fgb28.csv').open() as f:
+        with (Path(__file__).resolve().parents[1] / 'fgb28.csv').open() as f:
             for row in csv.reader(f):
                 if not row or row[0].startswith('#'):
                     continue
