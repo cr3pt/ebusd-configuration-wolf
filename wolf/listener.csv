@@ -123,7 +123,7 @@ u,fha,,PM004,FHA Op Status 04,30,08,5022,cc0d00,TempBoiler,,SIN,10,°C,
 u,fha,,PM005,FHA Op Status 05,30,08,5022,cc0e00,TempDhw,,SIN,10,°C,
 u,fha,,PM008,Temperatura powrotu,30,08,5022,cc1600,TempReturn,,SIN,10,°C,
 u,fha,,Pa013,FHA Op Status 07,30,08,5022,cc2d00,MI17,,UIN,0x8000=N/A,,this goes to MM-1
-u,fha,,PM025,FHA Op Status 11,30,08,5022,cc6f01,Capacity,,UIN,,%,
+u,fha,,PM025,Modulacja palnika TN367,30,08,5022,cc6f01,Capacity,,UIN,,%,
 u,fha,,PM026,Maska wyjść kotła,30,08,5022,cc7301,value,,UIN,,,Maska wyjść kotła
 u,fha,,PM031,FHA Op Status 13,30,08,5022,cc9a01,FwVersionFHA,,UIN,100,,
 u,fha,,PM032L,FHA Op Status 21,,08,5022,cc2602,CompStarts,,UIN,,,  
@@ -140,7 +140,7 @@ u,fha,,PM051,Stan palnika,30,08,5022,cc5427,value,,UIN,0x8000=N/A,,Stan palnika
 u,fha,,PM052,Wysterowanie pompy kotłowej,30,08,5022,cc5727,RotSpeed,,UIN,,%,
 # WYL. 20.12.2026 - przez 24 h tylko brak danych (0x8000/N/A): u,fha,,PM053,FHA Op Status 48,30,08,5022,cc5927,value,,UIN,0x8000=N/A,,Unknown_N_A
 u,fha,,PM054,FHA Op Status 49,30,08,5022,cc5e27,NoPowerOn,,UIN,,,
-u,fha,,PM055,FHA Op Status 50,30,08,5022,cc6327,FanSpeed,,UIN,,rpm,
+u,fha,,PM055,Prędkość wentylatora,30,08,5022,cc6327,FanSpeed,,UIN,,rpm,
 u,fha,,PM092,FHA Op Status 51,30,08,5022,cc302a,Status_SG,,UIN,0=Off;1=normal operating mode;2=Grid lock;3=Recommended On;4=Forced On,,
 # WYL. 20.12.2026 - przez 24 h tylko brak danych (0x8000/N/A): u,fha,,PM093,FHA Op Status 53,30,08,5022,cc362a,OutA3,,UIN,0xfe40=Off;0x7d0=On,,
 # WYL. 20.12.2026 - przez 24 h tylko brak danych (0x8000/N/A): u,fha,,PM094,FHA Op Status 54,30,08,5022,cc372a,OutA4,,UIN,0xfe40=Off;0x7d0=On,,
@@ -262,7 +262,7 @@ u,bm,,ODU2_status_01,ODU status,70,fe,0301,,TempOutdoor,,SIN,10,°C,,p1,,HEX:12,
 u,bm,,DateTime,Date and time,30,fe,0700,,nc,,IGN:2,,,ignore,time,,BTI,,,time,date,,BDA,,,date
 u,bm,,BM_status,BM BC status,30,fe,0704,,nc,,HEX:10,,,
 # 05 03 blok 1 z kotla - zdekodowane 20.12.2026 (zgodne z temp_burner, PM008, warmwasser_ist, TempOutdoor)
-u,fha,,FHA_status_a,05 03 blok 1 z kotla,03,fe,0503,01,error,,UCH,,,Kod bledu (0=brak),ldw,,BI0,,,,gdw,,BI1,,,,ws,,BI2,,,,flame,,BI3,,,Plomien,valve1,,BI4,,,,valve2,,BI5,,,,pump,,BI6,,,Pompa,alarm,,BI7,,,,modulation,,UCH,,%,Stopien modulacji,TempBoiler,,D1C,,°C,Temp. kotla,TempReturn,,UCH,,°C,Temp. powrotu,TempDhw,,UCH,,°C,Temp. CWU,TempOutdoor,,SCH,,°C,Temp. zewnetrzna
+u,fha,,FHA_status_a,05 03 blok 1 z kotla,03,fe,0503,01,error,,UCH,,,Kod bledu (0=brak),ldw,,BI0,,,,gdw,,BI1,,,,ws,,BI2,,,,flame,,BI3,,,Plomien,valve1,,BI4,,,,valve2,,BI5,,,,pump,,BI6,,,Pompa,alarm,,BI7,,,,modulation,,UCH,,%,Pole 0503 niewiarygodne dla FGB - użyj PM025,TempBoiler,,D1C,,°C,Temp. kotla,TempReturn,,UCH,,°C,Temp. powrotu,TempDhw,,UCH,,°C,Temp. CWU,TempOutdoor,,SCH,,°C,Temp. zewnetrzna
 # 05 03 blok 1 od f1 - ten sam uklad; bajt 2 = 01 stale (stan?), powrot i modulacja niedostepne (ff)
 u,mm,,ODU_bc_status,05 03 blok 1 od f1,f1,fe,0503,01,state,,UCH,,,Stan (01 stale),status,,HEX:1,,,Bity stanu,modulation,,UCH,,%,,TempBoiler,,D1C,,°C,Temp. kotla,TempReturn,,UCH,,°C,,TempDhw,,UCH,,°C,Temp. CWU,TempOutdoor,,SCH,,°C,Temp. zewnetrzna
 u,mm,,ODU_cmd_01,ODU command,f1,fe,5023,,p1,,HEX:5,,,p1
